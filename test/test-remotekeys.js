@@ -93,7 +93,7 @@ function loadFilter(broken, extra) {
   var ctx = {
     genericTimer: { set: function (ms, fn) { timers.push({ ms: ms, fn: fn }); return timers.length; } },
     WebOS: { Key_webOS_Netflix: 1001, Key_webOS_Amazon: 1002, Key_webOS_TVGuide: 1003, Key_webOS_Red: 1004,
-             Key_webOS_USP: 1005, Key_webOS_ChannelUp: 1006, Key_webOS_Multikey: 1010, Key_webOS_ScreenRemote: 1011 },
+             Key_webOS_USP: 1005, Key_webOS_ChannelUp: 1006, Key_webOS_Multikey: 1010, Key_webOS_ScreenRemote: 1011, Key_webOS_Settings: 1012 },
     Qt: { Key_Super_L: 2001, Key_Video: 2002 },
     KeyPolicy: { NextPolicy: 'next', Accepted: 'accepted', NotAccepted: 'notAccepted' },
     lunaCall: {
@@ -1123,6 +1123,33 @@ step(function (next) {
               next();
             }));
           }));
+        }));
+      }));
+    }));
+  }));
+});
+
+step(function (next) {
+  // The Settings (gear) button is a filter key where LG's filters name Key_webOS_Settings.
+  var offered = function (r, name) { return r.keys.filter(function (k) { return k.key === name; })[0]; };
+  rk.getRemoteKeys(guard(function (without) {
+    assert.ok(!offered(without, 'settings'), 'not where no filter names it');
+    fs.writeFileSync(path.join(filtersDir, 'settings.js'), 'case WebOS.Key_webOS_Settings:');
+    rk.init({ luna: luna, stateDir: stateDir, filtersDir: filtersDir });
+    rk.getRemoteKeys(guard(function (withKeys) {
+      assert.strictEqual(offered(withKeys, 'settings').title, 'Settings');
+      rk.setRemoteKey('settings', 'open', 'netflix', guard(function (s) {
+        assert.strictEqual(s.ok, true, s.error);
+        var f = loadFilter();
+        assert.strictEqual(f.handle(1012, true, false), 'accepted', 'a press is taken, so LG opens no quick settings');
+        assert.strictEqual(f.handle(1012, false, false), 'accepted');
+        rk.setRemoteKey('settings', 'lg', '', guard(function () {
+          var f2 = loadFilter();
+          assert.strictEqual(f2.handle(1012, true, false), 'next', 'As LG has it passes Settings on');
+          fs.unlinkSync(path.join(filtersDir, 'settings.js'));
+          rk.init({ luna: luna, stateDir: stateDir, filtersDir: filtersDir });
+          console.log('  \u2713 the Settings button is offered where the filters name it, taken when set, and passed on as Default');
+          next();
         }));
       }));
     }));

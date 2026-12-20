@@ -363,6 +363,11 @@ var KEYS = [
   // fromPlugin: also where LG's filters leave it out, as on a B8 (webOS 4.4),
   // whose MR18 sends it (Linux code 994) to no filter of LG's.
   { key: 'screenremote', lg: 'IR_KEY_SCREEN_REMOTE', log: 'KEY_SCREEN_REMOTE', symbol: 'WebOS.Key_webOS_ScreenRemote', title: '123 button', filterOnly: true, fromPlugin: true },
+  // The Settings (gear) button, a filter key only: IR_KEY_MENU (147) opens
+  // LG's quick settings on a press and All Settings on a hold. Set here, the
+  // filter takes both (and the dashboard remote's own Settings button, which
+  // sends the same code through networkinput).
+  { key: 'settings', lg: 'IR_KEY_MENU', log: 'KEY_SETTINGS', symbol: 'WebOS.Key_webOS_Settings', title: 'Settings', filterOnly: true },
   // Buttons of remotes sold with a tuner, read on a B8 (webOS 4.4.3) with an
   // MR18: Text and T.Opt are teletext's (Linux 779 and 780), which LG answers
   // with "This function is not available" outside Live TV with teletext, and

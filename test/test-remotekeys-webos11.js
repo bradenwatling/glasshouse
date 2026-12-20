@@ -1220,6 +1220,7 @@ step('the JavaScript filter leaves out the keys only webOS 11 offers, and has ?,
   ['ai', 'multikeyhold'].forEach(function (k) { assert.strictEqual(src.indexOf('"' + k + '"'), -1); });
   assert.ok(src.indexOf('codes["multikey"] = WebOS.Key_webOS_Multikey') !== -1);
   assert.ok(src.indexOf('codes["screenremote"] = WebOS.Key_webOS_ScreenRemote') !== -1);
+  assert.ok(src.indexOf('codes["settings"] = WebOS.Key_webOS_Settings') !== -1);
   assert.ok(src.indexOf('codes["homehub"] = Qt.Key_Video') !== -1);
   next();
 });

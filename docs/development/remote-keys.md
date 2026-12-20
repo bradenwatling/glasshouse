@@ -40,6 +40,7 @@ The **Remotes** column lists entries in the [remote catalogue](remotes.md) known
 | ? button | yes | yes | – | MR26GA, MR26GC, MR25GA |
 | ? button, held | – | yes | – | MR26GA, MR26GC, MR25GA |
 | 123 button | yes (incl. webOS 4) | – | – | MR26GA, MR26GC, MR25GA, MR23, MR22N, MR20, MR18 |
+| Settings | yes | – | – | – |
 | Text | yes (incl. webOS 4) | – | – | MR18 |
 | T.Opt | yes (incl. webOS 4) | – | – | MR18 |
 | Live Zoom | yes (incl. webOS 4) | – | – | MR18 |
@@ -128,6 +129,7 @@ LG's codes and Qt keys below are as read on an OLED48C56LB (webOS 10.3.0). "–"
 | `multikey` | `IR_KEY_MULTIKEY` | 1132 (1124) | `Key_webOS_Multikey` | `KEY_MULTIKEY` | setting `customShortPress` |
 | `multikeyhold` | – | – | – | – | setting `customLongPress` |
 | `screenremote` | `IR_KEY_SCREEN_REMOTE` | 1002 (994) | `Key_webOS_ScreenRemote` | `KEY_SCREEN_REMOTE` | – |
+| `settings` | `IR_KEY_MENU` | 147 (139) | `Key_webOS_Settings` | `KEY_SETTINGS` | – |
 | `teletext` | `IR_KEY_TELETEXT` | 787 (779) | `Key_webOS_Teletext` | – | – |
 | `textoption` | `IR_KEY_TEXTOPTION` | 788 (780) | `Key_webOS_TextOption` | – | – |
 | `livezoom` | `IR_KEY_LIVE_ZOOM` | 1035 (1027) | `Key_webOS_LiveZoom` | – | – |
